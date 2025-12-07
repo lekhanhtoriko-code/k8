@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K8 Tam Son - 12 Physics 1 Basketball Team</title>
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-color: #ff0000;
+            --secondary-color: #000000;
+            --light-color: #f4f4f4;
+            --text-color: #333;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* --- RESET & BASICS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-main);
+            color: var(--text-color);
+            background-color: var(--light-color);
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; margin: 0 auto; }
+        
+        /* --- HEADER & NAV (VERTICAL STACK) --- */
+        header {
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 1rem 0; 
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        header .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+            /* CHANGED: Stack Logo and Nav vertically */
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo { font-size: 1.8rem; font-weight: bold; text-transform: uppercase; }
+        .logo span { color: var(--primary-color); }
+        
+        nav ul { 
+            display: flex; 
+            flex-direction: row; /* Links stay side-by-side for neatness, but under logo */
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px; 
+        }
+        nav a { font-weight: 600; font-size: 1rem; transition: color 0.3s; padding: 5px; }
+        nav a:hover { color: var(--primary-color); }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            background: linear-gradient(rgba(26, 37, 47, 0.7), rgba(26, 37, 47, 0.7)), url('https://scontent.fhph6-1.fna.fbcdn.net/v/t1.15752-9/370100083_323696280249656_7197612262999410283_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=9f807c&_nc_ohc=LcMUrpP4dnYQ7kNvwGekoJ2&_nc_oc=AdmKz7VU_ILaMo_Iz-Ibr259-Owb0kUH1a8e67S2wUk62c1ZziBoOh0y2eT9vt0yn3ZRDtrXL1SOSP0yVcoqbIGl&_nc_zt=23&_nc_ht=scontent.fhph6-1.fna&oh=03_Q7cD4AHGu3Vkl4L73VKQsJ4m-O2RYsJ27I0ZpI6cibT-_kBFFw&oe=695CE933') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+        #hero h1 { font-size: 3rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        #hero p { font-size: 1.2rem; margin-bottom: 20px; }
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover { background: #e05e00; }
+        
+        /* --- SECTIONS GENERAL --- */
+        section { padding: 60px 20px; }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* --- SCHEDULE (TABLE) --- */
+        #schedule { background: #fff; }
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: center; border-bottom: 1px solid #ddd; }
+        th { background-color: var(--secondary-color); color: #fff; }
+        tr:hover { background-color: #f1f1f1; }
+        .win { color: green; font-weight: bold; }
+        .loss { color: red; font-weight: bold; }
+
+        /* --- GOALS / VISION (VERTICAL STACK) --- */
+        #goals { background-color: #fff; border-top: 1px solid #eee; }
+        .goals-intro { text-align: center; max-width: 800px; margin: 0 auto 40px auto; font-size: 1.1rem; color: #555; }
+        
+        .goals-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Force 1 Column */
+            gap: 30px;
+            max-width: 600px; /* Constrain width for better vertical look */
+            margin: 0 auto;
+        }
+        .goal-card {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .goal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--primary-color);
+        }
+        .goal-icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+        .goal-card h3 { margin-bottom: 10px; color: var(--secondary-color); }
+
+        /* --- ROSTER (VERTICAL STACK) --- */
+        #roster .roster-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Force 1 Column */
+            gap: 40px;
+            max-width: 500px; /* Constrain width for player cards */
+            margin: 0 auto;
+        }
+        .player-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .player-card:hover { transform: scale(1.02); }
+        .player-img {
+            background-color: #ccc;
+            height: 450px; /* Taller image for vertical layout */
+            width: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+        .player-info { padding: 25px; }
+        .player-number { font-size: 1.5rem; color: var(--primary-color); font-weight: bold; display: block; margin-bottom: 5px; }
+        .player-name { font-size: 1.4rem; font-weight: bold; margin-bottom: 5px; }
+        .player-pos { color: #666; font-style: italic; font-size: 1.1rem; }
+
+        /* --- SPONSORS SECTION (VERTICAL STACK) --- */
+        #sponsors {
+            background-color: #fff;
+            padding: 60px 0;
+            border-top: 1px solid #ddd;
+        }
+        .sponsors-grid {
+            display: flex;
+            flex-direction: column; /* Force Vertical Stack */
+            justify-content: center;
+            align-items: center;
+            gap: 50px; 
+        }
+        .sponsor-item {
+            transition: all 0.3s ease;
+            max-width: 300px; 
+            display: block;
+        }
+        .sponsor-item:hover { transform: scale(1.05); }
+        .sponsor-img { width: 100%; height: auto; display: block; }
+
+        /* --- CONTACT / JOIN FORM --- */
+        #join { background: var(--secondary-color); color: #fff; }
+        #join .section-title { color: #fff; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .form-container { max-width: 500px; margin: auto; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header (Vertical: Logo on top, Nav below) -->
+    <header>
+        <div class="container">
+            <div class="logo">K8 <span>Tam Son</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#goals">Vision</a></li>
+                    <li><a href="#roster">Athletes</a></li>
+                    <li><a href="#join">Join</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <h1>ONE TEAM<br>ONE DREAM</h1>
+        <p>Best Basketball Team in Hanoi-Amsterdam High School</p>
+        <a href="#join" class="btn">Register for Tryouts</a>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule">
+        <div class="container">
+            <h2 class="section-title">Season Schedule</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date/Time</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nov 30</strong><br>Finished</td>
+                            <td>
+                                <strong>vs Lonelystonie</strong><br>
+                                @ Bay Arena<br>
+                                <span class="win">Result: W 85-78</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dec 1</strong><br>Finished</td>
+                            <td>
+                                <strong>vs East End Eagles</strong><br>
+                                @ Thai Tuan Club<br>
+                                <span class="loss">Result: L 90-92</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dec 8</strong><br>7:00 PM</td>
+                            <td>
+                                <strong>vs CDunk</strong><br>
+                                @ Ams Main Court
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dec 10</strong><br>6:30 PM</td>
+                            <td>
+                                <strong>vs Hanoi Buffaloes</strong><br>
+                                @ HC Club
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals / Vision Section (Vertical) -->
+    <section id="goals">
+        <div class="container">
+            <h2 class="section-title">Why We Play</h2>
+            
+            <p class="goals-intro">
+                Founded by the students of 12 Physics 1, K8 Tam Son is more than just a basketball squad. 
+                We established this club to create a legacy of athleticism, brotherhood, and discipline.
+            </p>
+
+            <div class="goals-grid">
+                <!-- Goal 1 -->
+                <div class="goal-card">
+                    <span class="goal-icon">🤝</span>
+                    <h3>Brotherhood</h3>
+                    <p>Strengthening the bond between class members through the challenges of competitive sports. On the court, we are one family.</p>
+                </div>
+
+                <!-- Goal 2 -->
+                <div class="goal-card">
+                    <span class="goal-icon">🔥</span>
+                    <h3>Passion & Fitness</h3>
+                    <p>Promoting a healthy lifestyle and a burning passion for basketball. We train hard to ensure our minds and bodies are always peak performance.</p>
+                </div>
+
+                <!-- Goal 3 -->
+                <div class="goal-card">
+                    <span class="goal-icon">🏆</span>
+                    <h3>Legacy</h3>
+                    <p>To leave a mark on the school's history. We aim to prove that Physics students aren't just academic achievers, but champions on the court.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roster Section (Vertical) -->
+    <section id="roster">
+        <div class="container">
+            <h2 class="section-title">OUR ROSTERS</h2>
+            <div class="roster-grid">
+                <!-- Player 1 -->
+                <div class="player-card">
+                    <img src="https://scontent.fhph6-1.fna.fbcdn.net/v/t1.15752-9/576157457_849119010860407_7122313793334489991_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=9f807c&_nc_ohc=Tq7dfplcU2oQ7kNvwEDxpaJ&_nc_oc=AdnlmO8MT6qBvrXKPzGX2Ln1PQ6ZAqZ0nHgsHvALvsby9tcYyR5YSx7k0Fm1QMvkHHqYRx9uCin6uEUWudXFbPSd&_nc_zt=23&_nc_ht=scontent.fhph6-1.fna&oh=03_Q7cD4AEL6pa6QOviT66T6HH4wYKtgsumdsb1oKl_lTPn0oHKbw&oe=695CE124" alt="Le Nam Khanh" class="player-img">
+                    <div class="player-info">
+                        <span class="player-number">#22</span>
+                        <h3 class="player-name">Le Nam Khanh</h3>
+                        <p class="player-pos">Point Guard</p>
+                    </div>
+                </div>
+                <!-- Player 2 -->
+                <div class="player-card">
+                    <img src="https://scontent.fhph6-1.fna.fbcdn.net/v/t1.15752-9/400001102_738186664848483_21737200751201411_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=9f807c&_nc_ohc=swPX_M9MEz4Q7kNvwG7gC42&_nc_oc=AdkzX8N1fe-dTgWrr64OGON5sWt0JXvmctnWdUY1Zu7GAG62UaW-A62PVJja9meQqwWBAT9yemf-prsVMNkCSWoD&_nc_zt=23&_nc_ht=scontent.fhph6-1.fna&oh=03_Q7cD4AE9YaOT6-sopGg87YFeMmHkJcXKO5eIqJP_KZ6aIJSm5A&oe=695CDFC8" alt="Tran Viet Thanh" class="player-img">
+                    <div class="player-info">
+                        <span class="player-number">#10</span>
+                        <h3 class="player-name">Tran Viet Thanh</h3>
+                        <p class="player-pos">Shooting Guard</p>
+                    </div>
+                </div>
+                <!-- Player 3 -->
+                <div class="player-card">
+                    <img src="https://scontent.fhph6-1.fna.fbcdn.net/v/t1.15752-9/403612258_285002904081072_4044604233975275119_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=9f807c&_nc_ohc=xGL_i4hwNkQQ7kNvwFp4rYH&_nc_oc=AdnFD-pCoJUOIlQW-3WKNZcurbrLnv2M9iAqWHmfoz0oQmlC2F6EipOeBZfNYtx4XL9oOnx6wJGkEEgnK6yn0xXq&_nc_zt=23&_nc_ht=scontent.fhph6-1.fna&oh=03_Q7cD4AHm3ULynT829UPWJTFvFO0xxks7GS_X0f95_t8GC2V4vw&oe=695CF1EB" alt="Bui Minh Duc" class="player-img">
+                    <div class="player-info">
+                        <span class="player-number">#16</span>
+                        <h3 class="player-name">Bui Minh Duc</h3>
+                        <p class="player-pos">Small Forward</p>
+                    </div>
+                </div>
+                <!-- Player 4 -->
+                <div class="player-card">
+                    <img src="https://scontent.fhph6-1.fna.fbcdn.net/v/t1.15752-9/592096708_831434289448375_8731343579617007280_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=9f807c&_nc_ohc=UUMSbe-v2z4Q7kNvwFpf7z9&_nc_oc=AdmyC3OJE8ox4MpB4b14ECT1OFFigq4WUljEiiSvCtDMlPwXAA3ciMZPnkUb_1eib0nP36y3J1qKBjbBp5hOMqXt&_nc_zt=23&_nc_ht=scontent.fhph6-1.fna&oh=03_Q7cD4AES3cbND1uU_XlyQ_cXsgKSnuZ4eDRVbrMX4EWlJMPG5A&oe=695CD8B3" alt="Tran Vu Hai Son" class="player-img">
+                    <div class="player-info">
+                        <span class="player-number">#08</span>
+                        <h3 class="player-name">Tran Vu Hai Son</h3>
+                        <p class="player-pos">Power Forward</p>
+                    </div>
+                </div>
+                <!-- Player 5 -->
+                <div class="player-card">
+                    <img src="https://scontent.fhph6-1.fna.fbcdn.net/v/t1.15752-9/593584489_707941745704075_4439238570270693233_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=9f807c&_nc_ohc=6LN1ZRhMXiQQ7kNvwGp3gg5&_nc_oc=AdlIs0au0dKahvrSP4rCa6V_3br4-PXSd2IwjIYM_Xg7L19i5ckTdIt-6dGl_Xh6kE3pBY-ZfLFe0zeUNWMVEqeA&_nc_zt=23&_nc_ht=scontent.fhph6-1.fna&oh=03_Q7cD4AFD2XqDg-osjdQGhRcevQaIRbMdDg4ExX9_3lJTPF9daA&oe=695CCB27" alt="Ta Xuan Bach" class="player-img">
+                    <div class="player-info">
+                        <span class="player-number">#03</span>
+                        <h3 class="player-name">Ta Xuan Bach</h3>
+                        <p class="player-pos">Center</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsors Section (Vertical) -->
+    <section id="sponsors">
+        <div class="container">
+            <h2 class="section-title">Our Sponsors</h2>
+            <div class="sponsors-grid">
+                <a href="https://www.facebook.com/science.ams?locale=vi_VN" target="_blank" class="sponsor-item">
+                    <img src="https://scontent.fhan5-9.fna.fbcdn.net/v/t39.30808-6/583840441_1143251201297121_3291678353913812063_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=aH9pS5OcHQwQ7kNvwH6tEXV&_nc_oc=AdkSAheRBbCj_LmR7bs5FBaSTlp9WLQlzZjpjrbhinne9jUnhbMMF0tkrVKQVveTJRY&_nc_zt=23&_nc_ht=scontent.fhan5-9.fna&_nc_gid=WEEdA-5pk1JtU_YUKYokWA&oh=00_AfmIygkjJHiOAs9ao8nKp6asai9nUsaaJDlbNMOCrRUCCw&oe=693B699A" alt="Society of Open Science Logo" class="sponsor-img">
+                </a>
+                
+                <!-- Sponsor 2: Ams Crew -->
+                <a href="https://www.facebook.com/acrew.ac?locale=vi_VN" target="_blank" class="sponsor-item">
+                    <img src="https://scontent.fhan5-10.fna.fbcdn.net/v/t39.30808-6/580859845_835038415889222_7683971421801363737_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=C0ShunGy-H0Q7kNvwHCq9Mg&_nc_oc=AdkRgqK5G9MGI3kfpPYCpn7ExVX4Z-J53MzOVHt4hWE5CwpHdC9JyQCya_veLUqJylU&_nc_zt=23&_nc_ht=scontent.fhan5-10.fna&_nc_gid=Sn4N366P_ARnLvIs8OydPA&oh=00_AfmetBoq-abLjIf0SfEuzc2FEE165afBLKZgH6hT_Kij1A&oe=693B5A0A" alt="Ams Crew Logo" class="sponsor-img">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="join">
+        <div class="container form-container">
+            <h2 class="section-title">Join our Team!</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Interested in playing for us? Fill out the form below for upcoming tryout information.</p>
+            <form>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="position">Position Played</label>
+                    <select id="position" name="position">
+                        <option value="pointGuard">Point Guard</option>
+                        <option value="shootingGuard">Shooting Guard</option>
+                        <option value="smallForward">Small Forward</option>
+                        <option value="powerForward">Power Forward</option>
+                        <option value="center">Center</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="experience">Prior experience</label>
+                    <textarea id="experience" name="experience" rows="4" placeholder="Tell us about your previous teams"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; border: 1px solid #fff;">Submit Registration</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; K8 Tam Son Basketball Team</p>
+        <p>Sponsored by Society of Open Science & Ams Crew</p>
+    </footer>
+
+</body>
+</html>
